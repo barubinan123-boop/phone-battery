@@ -16,9 +16,27 @@ ENTRY = (
 )
 
 
+def validate(entry: str) -> None:
+    """Enforce the bounty limits before anything is written."""
+    if not 1 <= len(entry) <= 200:
+        raise ValueError(
+            f"entry must be 1-200 characters, got {len(entry)}"
+        )
+    word_count = len(entry.split())
+    if word_count > 25:
+        raise ValueError(
+            f"entry must be at most 25 words, got {word_count}"
+        )
+
+
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+    validate(ENTRY)
+    output_dir = "/output"
+    if not os.path.isdir(output_dir):
+        os.makedirs(output_dir, exist_ok=True)
+    with open(
+        os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8"
+    ) as handle:
         handle.write(ENTRY)
 
 
